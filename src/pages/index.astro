@@ -6,8 +6,8 @@ import { SITE, url } from '../data/site';
 
 const heroSignals = [
   { num: '20,000+', lbl: 'EndfieldHUD downloads', href: '#endfieldhud' },
-  { num: 'Adopted', lbl: 'Yunnan Museum gallery', href: '#sounds-of-yunnan' },
-  { num: '5 Univs', lbl: 'Sino-Tibetan DB users', href: '#sino-tibetan-database' },
+  { num: '150', lbl: 'Instruments cataloged', href: '#sounds-of-yunnan' },
+  { num: '1,000+', lbl: 'Vocabs recorded', href: '#sino-tibetan-database' },
   { num: '67 DJs', lbl: 'KSPB 91.9 FM synced', href: '#kspb-radio' },
 ];
 
@@ -51,7 +51,7 @@ const timeline = [
           </h1>
 
           <p class="hero-bio">
-            I’m <strong>{SITE.heroName}</strong>—a student drawn to historical linguistics, rural acoustic fieldwork, and the craft of native software. From recording village musicians in Yunnan and building open-source dialect databases with Hong Kong scholars to shipping 3D desktop tools in Swift, C++, and Rust, I care about systems that feel effortless to the people who live with them.
+            I’m <strong>{SITE.heroName}</strong>—a student drawn to historical linguistics, rural acoustic fieldwork, and native software. From recording village musicians in Yunnan and building open-source dialect databases with Hong Kong scholars to shipping 3D desktop tools in Swift, C++, and Rust, I care about systems that feel effortless to live with. Away from research and code, I play drums—mostly jazz, jazz fusion, J-pop, and J-rock.
           </p>
 
           <div class="hero-cta">
@@ -67,7 +67,7 @@ const timeline = [
             <div class="portrait-media">
               <img
                 src={url(SITE.portraitFallback)}
-                alt="Overlooking the mountains of Liangshan during linguistic fieldwork"
+                alt="Yanchun (Donald) Liang playing bass outdoors"
                 loading="eager"
               />
               <div class="portrait-frost">
@@ -75,7 +75,7 @@ const timeline = [
                   <div class="pf-name">{SITE.heroName}</div>
                   <div class="pf-loc">{SITE.location}</div>
                 </div>
-                <span class="pf-tag">2022–2026</span>
+                <span class="pf-tag">Class of ’27</span>
               </div>
             </div>
 
@@ -181,7 +181,7 @@ const timeline = [
           </div>
 
           <div class="about-timeline">
-            <div class="kicker" style="margin-bottom: 16px;">Timeline (2022–2026)</div>
+            <div class="kicker" style="margin-bottom: 16px;">Timeline</div>
             <ol class="tl-list">
               {timeline.map((t) => (
                 <li class="tl-item">
@@ -414,7 +414,7 @@ const timeline = [
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    aspect-ratio: 4 / 3.25;
+    aspect-ratio: 1 / 0.94;
     background: var(--media-well);
     border: 1px solid rgba(255, 255, 255, 0.14);
   }
@@ -440,7 +440,7 @@ const timeline = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 42%;
+    object-position: center 20%;
   }
 
   .portrait-frost {

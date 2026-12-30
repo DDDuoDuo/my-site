@@ -287,9 +287,9 @@ export const PROJECTS: Project[] = [
       'Presented at COSCON ’25 (10th China Open Source Conference) and now supporting historical-linguistics research across 5 universities with automated backups and bilingual search.',
     stack: ['Python Flask', 'MySQL', 'Docker + Nginx', 'EN / ZH UI'],
     metrics: [
+      { value: '1,000+', label: 'Vocabs recorded' },
       { value: '5', label: 'Universities supported' },
       { value: '106', label: 'Dated bio/arch anchors' },
-      { value: '23', label: 'Mapped survey sites' },
       { value: 'COSCON ’25', label: 'Open-source talk' },
     ],
     links: [

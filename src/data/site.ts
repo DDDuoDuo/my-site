@@ -14,14 +14,14 @@ export const SITE = {
   cnName: '梁仁隽',
   tagline: 'Language, sound, and software built for real communities.',
   role: 'Linguistics, Fieldwork & Software Systems',
-  location: 'Pebble Beach, Kunming, and Hong Kong',
+  location: 'Pebble Beach, Shenzhen, Seattle',
   github: 'https://github.com/DDDuoDuo',
   githubHandle: '@DDDuoDuo',
   // Optional: set your public email (e.g. 'donald@example.com') to show an Email button in the footer
   email: '',
   // Swap these paths easily once you drop personal photos in public/media/
   // e.g. place your headshot at public/media/portrait.jpg and set hasCustomPortrait = true
-  portraitFallback: '/media/sinotibetan/fw-mountains.jpg',
+  portraitFallback: '/media/portrait.jpg',
   customPortraitHint: 'public/media/portrait.jpg',
   customBgHint: 'public/media/hero-bg.jpg',
   links: {

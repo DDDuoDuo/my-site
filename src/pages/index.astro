@@ -1,0 +1,727 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
+import { FIELDWORK_MOMENTS, PROJECTS } from '../data/projects';
+import { SITE, url } from '../data/site';
+
+const heroSignals = [
+  { num: '20,000+', lbl: 'EndfieldHUD downloads', href: '#endfieldhud' },
+  { num: 'Adopted', lbl: 'Yunnan Museum gallery', href: '#sounds-of-yunnan' },
+  { num: '5 Univs', lbl: 'Sino-Tibetan DB users', href: '#sino-tibetan-database' },
+  { num: '67 DJs', lbl: 'KSPB 91.9 FM synced', href: '#kspb-radio' },
+];
+
+const timeline = [
+  {
+    year: '2022–2024',
+    title: 'OpenTeens & Culiu Tech Field Recording',
+    detail: 'Joined open-source teen community and field-recording trips, discovering how software can preserve oral culture.',
+  },
+  {
+    year: '2025',
+    title: 'Liangshan Fieldwork, COSCON ’25 & KSPB Webmaster',
+    detail: 'Conducted Yi dialect fieldwork with EdUHK, launched the Sino-Tibetan Database, presented at COSCON ’25, and built KSPB 91.9 FM’s web & badge platform.',
+  },
+  {
+    year: 'Jun–Aug 2026',
+    title: 'Sounds of Yunnan (Kunming)',
+    detail: 'Recorded rural musicians and village choirs, modeled 3D museum artifacts, and built the bilingual gallery adopted by the Yunnan Nationalities Museum.',
+  },
+  {
+    year: 'Sep–Dec 2026',
+    title: 'EndfieldHUD v1.4.0 & KSPB Zetta Automation',
+    detail: 'Shipped native macOS/Windows/Rust 3D desktop overlay (575+ GitHub stars, 20K+ downloads) and closed the loop on KSPB studio playout counting.',
+  },
+];
+---
+
+<BaseLayout current="home">
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="lg-chip hero-kicker">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>{SITE.role}</span>
+          </div>
+
+          <h1 class="hero-title serif-display">
+            Language, sound, and software built for <em>real communities.</em>
+          </h1>
+
+          <p class="hero-bio">
+            I’m <strong>{SITE.heroName}</strong>—a student drawn to historical linguistics, rural acoustic fieldwork, and the craft of native software. From recording village musicians in Yunnan and building open-source dialect databases with Hong Kong scholars to shipping 3D desktop tools in Swift, C++, and Rust, I care about systems that feel effortless to the people who live with them.
+          </p>
+
+          <div class="hero-cta">
+            <a class="lg-pill primary" href="#work">Explore Selected Work ↓</a>
+            <a class="lg-pill" href={SITE.github} target="_blank" rel="noopener">GitHub {SITE.githubHandle} ↗</a>
+            <a class="lg-pill" href="#about">About &amp; Timeline</a>
+          </div>
+        </div>
+
+        <!-- Right Liquid Glass Identity Vessel & Clickable Proof Signals -->
+        <div class="hero-visual">
+          <div class="lg-surface portrait-card">
+            <div class="portrait-media">
+              <img
+                src={url(SITE.portraitFallback)}
+                alt="Overlooking the mountains of Liangshan during linguistic fieldwork"
+                loading="eager"
+              />
+              <div class="portrait-frost">
+                <div>
+                  <div class="pf-name">{SITE.heroName}</div>
+                  <div class="pf-loc">{SITE.location}</div>
+                </div>
+                <span class="pf-tag">2022–2026</span>
+              </div>
+            </div>
+
+            <div class="signal-grid">
+              {heroSignals.map((s) => (
+                <a class="signal-pill" href={s.href}>
+                  <span class="sp-num">{s.num}</span>
+                  <span class="sp-lbl">{s.lbl}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SELECTED WORK (4 INTERACTIVE CHAPTERS) ==================== -->
+  <section id="work" class="work-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Selected Work (01 — 04)</div>
+          <h2 class="section-title">Four projects, concise at a glance and deep underneath.</h2>
+        </div>
+        <p class="section-sub">
+          Inspect live GPU rendering passes, play original Yunnan field recordings, explore lexical dating strata, or test KSPB’s badge tiers directly below—then open any full case study.
+        </p>
+      </div>
+
+      {PROJECTS.map((project, i) => (
+        <ProjectShowcase project={project} reverse={i % 2 === 1} />
+      ))}
+    </div>
+  </section>
+
+  <!-- ==================== FIELDWORK & HUMAN CONTEXT ==================== -->
+  <section id="fieldwork" class="fieldwork-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Fieldwork &amp; Craft</div>
+          <h2 class="section-title">Behind every interface is a place and a conversation.</h2>
+        </div>
+        <p class="section-sub">
+          Much of my software began away from the keyboard—sitting with Yi elders in Sichuan, listening to four-part Miao choirs in Kunming villages, and interviewing fellow student DJs.
+        </p>
+      </div>
+
+      <div class="fw-grid">
+        {FIELDWORK_MOMENTS.map((m, idx) => (
+          <figure class:list={['lg-surface fw-card reveal', { 'fw-wide': idx === 0 || idx === 3 }]}>
+            <div class="fw-img">
+              <img
+                src={url(m.image)}
+                alt={m.title}
+                loading="lazy"
+                style={m.focal ? `object-position: ${m.focal};` : undefined}
+              />
+            </div>
+            <figcaption class="fw-body">
+              <span class="kicker">{m.location}</span>
+              <h3>{m.title}</h3>
+              <p>{m.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT & TIMELINE ==================== -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="lg-surface about-shell reveal">
+        <div class="about-grid">
+          <div class="about-essay">
+            <div class="kicker">Perspective</div>
+            <h2 class="serif-display about-heading">
+              Why a linguistics student writes Metal shaders, Docker stacks, and studio TCP daemons.
+            </h2>
+            <p>
+              Studying language taught me to pay attention to structure, sound, and the subtle conventions communities rely on. Building software gave me a way to turn that attention into durable tools—whether mapping how oral Sino-Tibetan dialects diverged across centuries, helping museum visitors hear silent instruments in 3D, or tuning a 3D desktop overlay until cursor motion feels weightless.
+            </p>
+            <p style="margin-top: 14px;">
+              Across all four projects, my habit is the same: learn from the real environment first, measure what actually breaks, and leave clean documentation so the work outlives me.
+            </p>
+
+            <div class="pillars">
+              <div class="pillar">
+                <span class="kicker">Linguistics &amp; Field</span>
+                <p>Historical stratigraphy, Pollard &amp; Yi script documentation, bilingual curation, field recording.</p>
+              </div>
+              <div class="pillar">
+                <span class="kicker">Systems &amp; Graphics</span>
+                <p>Swift/Metal, C++/Direct3D 11, Rust FFI, binary asset packing, automated GPU readback tests.</p>
+              </div>
+              <div class="pillar">
+                <span class="kicker">Web &amp; Ops</span>
+                <p>Astro, Three.js, Python Flask, MySQL, Docker, WordPress, Apps Script, TCP/SQLite automation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-timeline">
+            <div class="kicker" style="margin-bottom: 16px;">Timeline (2022–2026)</div>
+            <ol class="tl-list">
+              {timeline.map((t) => (
+                <li class="tl-item">
+                  <span class="tl-year">{t.year}</span>
+                  <h4>{t.title}</h4>
+                  <p>{t.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<!-- Lightweight interactive controller for all 4 project showcases -->
+<script is:inline>
+  (() => {
+    // 1. Visual Stage Tab Switching
+    document.querySelectorAll('[data-project]').forEach((card) => {
+      const buttons = card.querySelectorAll('[data-switch-frame]');
+      const slides = card.querySelectorAll('[data-frame]');
+      const caps = card.querySelectorAll('[data-frame-cap]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-switch-frame');
+          buttons.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          slides.forEach((s) => {
+            s.classList.toggle('is-active', s.getAttribute('data-frame') === id);
+          });
+          caps.forEach((c) => {
+            c.classList.toggle('is-active', c.getAttribute('data-frame-cap') === id);
+          });
+        });
+      });
+    });
+
+    // 2. Sounds of Yunnan Real Field-Audio Player
+    const consoleEl = document.querySelector('[data-audio-console]');
+    if (consoleEl) {
+      const audio = new Audio();
+      const statusEl = consoleEl.querySelector('[data-audio-status]');
+      const rows = Array.from(consoleEl.querySelectorAll('[data-track-src]'));
+      let activeRow = null;
+
+      const resetRow = (row) => {
+        if (!row) return;
+        row.classList.remove('is-playing');
+        row.querySelectorAll('.wbar').forEach((b) => b.classList.remove('is-lit'));
+      };
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          const src = row.getAttribute('data-track-src');
+          const title = row.getAttribute('data-track-title');
+          if (activeRow === row && !audio.paused) {
+            audio.pause();
+            row.classList.remove('is-playing');
+            if (statusEl) statusEl.textContent = `Paused: ${title}`;
+            return;
+          }
+          if (activeRow && activeRow !== row) resetRow(activeRow);
+          activeRow = row;
+          if (audio.src !== new URL(src, window.location.href).href) {
+            audio.src = src;
+          }
+          audio.play().then(() => {
+            row.classList.add('is-playing');
+            if (statusEl) statusEl.textContent = `Playing: ${title}`;
+          }).catch(() => {
+            if (statusEl) statusEl.textContent = 'Tap again to enable audio';
+          });
+        });
+      });
+
+      audio.addEventListener('timeupdate', () => {
+        if (!activeRow || !audio.duration) return;
+        const pct = audio.currentTime / audio.duration;
+        const bars = activeRow.querySelectorAll('.wbar');
+        const litCount = Math.floor(pct * bars.length);
+        bars.forEach((bar, i) => bar.classList.toggle('is-lit', i <= litCount));
+      });
+
+      audio.addEventListener('ended', () => {
+        resetRow(activeRow);
+        if (statusEl) statusEl.textContent = 'Original Yunnan MP3 excerpts';
+      });
+    }
+
+    // 3. Sino-Tibetan Lexical Stratigraphic Clock
+    const strataEl = document.querySelector('[data-strata-console]');
+    if (strataEl) {
+      const nodes = strataEl.querySelectorAll('[data-strata-idx]');
+      const panels = strataEl.querySelectorAll('[data-strata-panel]');
+      nodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          const idx = node.getAttribute('data-strata-idx');
+          nodes.forEach((n) => {
+            const on = n === node;
+            n.classList.toggle('is-active', on);
+            n.setAttribute('aria-selected', String(on));
+          });
+          panels.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-strata-panel') === idx));
+        });
+      });
+    }
+
+    // 4. KSPB Interactive Badge Inspector
+    const badgeEl = document.querySelector('[data-badge-console]');
+    if (badgeEl) {
+      const readout = badgeEl.querySelector('[data-badge-readout]');
+      const items = badgeEl.querySelectorAll('[data-badge-label]');
+      items.forEach((item) => {
+        const activate = () => {
+          items.forEach((i) => i.classList.remove('is-selected'));
+          item.classList.add('is-selected');
+          if (readout) readout.textContent = item.getAttribute('data-badge-label');
+        };
+        item.addEventListener('click', activate);
+        item.addEventListener('mouseenter', activate);
+      });
+    }
+    // 5. Inline video pause/play button on EndfieldHUD motion stage
+    document.querySelectorAll('[data-video-toggle]').forEach((btn) => {
+      const vid = btn.closest('.stage-video-wrap')?.querySelector('video');
+      if (!vid) return;
+      btn.addEventListener('click', () => {
+        if (vid.paused) {
+          vid.play();
+          btn.textContent = 'Pause Motion';
+        } else {
+          vid.pause();
+          btn.textContent = 'Play Motion';
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  /* ==================== HERO ==================== */
+  .hero-section {
+    min-height: min(100vh, 930px);
+    display: flex;
+    align-items: center;
+    padding: 108px 0 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .hero-kicker {
+    margin-bottom: 22px;
+    font-size: 12.2px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8DA6FF;
+    box-shadow: 0 0 12px rgba(141, 166, 255, 0.85);
+  }
+
+  .hero-title {
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.06;
+    letter-spacing: -0.036em;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hero-title em {
+    font-style: normal;
+    background: linear-gradient(125deg, #F5F7FC 15%, #9EB6FF 65%, #E8B490 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  html[data-theme='light'] .hero-title em {
+    background: linear-gradient(125deg, #1E3470 10%, #2D52AE 60%, #A94D24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-bio {
+    margin-top: 24px;
+    font-size: 16.2px;
+    line-height: 1.68;
+    color: var(--ink-2);
+    max-width: 600px;
+  }
+
+  .hero-bio strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  /* Right Portrait & Proof Card */
+  .portrait-card {
+    padding: 16px;
+  }
+
+  .portrait-media {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.25;
+    background: var(--media-well);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .portrait-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), inset 0 28px 40px -24px rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+  }
+
+  :global(html[data-theme='light']) .portrait-media {
+    border-color: rgba(24, 34, 58, 0.08);
+  }
+
+  :global(html[data-theme='light']) .portrait-media::after {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  }
+
+  .portrait-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  .portrait-frost {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: rgba(10, 14, 22, 0.62);
+    backdrop-filter: blur(20px) saturate(190%);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pf-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #F4F7FC;
+  }
+
+  .pf-loc {
+    font-size: 11.6px;
+    color: #C4CDE0;
+    margin-top: 1px;
+  }
+
+  .pf-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #DCE5FF;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    white-space: nowrap;
+  }
+
+  .signal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .signal-pill {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--glass-border-subtle);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: transform 0.28s var(--ease-glass), background 0.28s ease, border-color 0.28s ease;
+  }
+
+  html[data-theme='light'] .signal-pill {
+    background: rgba(255, 255, 255, 0.65);
+    border-color: rgba(18, 23, 34, 0.07);
+    box-shadow: inset 0 1px 0 #FFFFFF;
+  }
+
+  .signal-pill:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.10);
+    border-color: var(--glass-border);
+  }
+
+  html[data-theme='light'] .signal-pill:hover {
+    background: #FFFFFF;
+  }
+
+  .sp-num {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .sp-lbl {
+    font-size: 11.6px;
+    color: var(--ink-3);
+  }
+
+  /* ==================== WORK SECTION ==================== */
+  .work-section {
+    padding: 40px 0 44px;
+  }
+
+  /* ==================== FIELDWORK GALLERY ==================== */
+  .fieldwork-section {
+    padding: 48px 0 56px;
+  }
+
+  .fw-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 22px;
+  }
+
+  .fw-card {
+    grid-column: span 5;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fw-card.fw-wide {
+    grid-column: span 7;
+  }
+
+  .fw-img {
+    border-radius: 18px;
+    overflow: hidden;
+    height: 290px;
+    background: var(--media-well);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  .fw-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s var(--ease-glass);
+  }
+
+  .fw-card:hover .fw-img img {
+    transform: scale(1.03);
+  }
+
+  .fw-body {
+    padding: 2px 6px 6px;
+  }
+
+  .fw-body h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 5px;
+    color: var(--ink);
+  }
+
+  .fw-body p {
+    font-size: 13.8px;
+    color: var(--ink-2);
+    margin-top: 5px;
+    line-height: 1.56;
+  }
+
+  /* ==================== ABOUT & TIMELINE ==================== */
+  .about-section {
+    padding: 36px 0 44px;
+  }
+
+  .about-shell {
+    padding: 42px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.85fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .about-heading {
+    font-size: clamp(26px, 2.8vw, 36px);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    margin: 10px 0 18px;
+    color: var(--ink);
+  }
+
+  .about-essay p {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--ink-2);
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .pillar p {
+    font-size: 13.2px;
+    line-height: 1.54;
+    color: var(--ink-3);
+    margin-top: 6px;
+  }
+
+  .about-timeline {
+    border-left: 1px solid var(--rule);
+    padding-left: 34px;
+  }
+
+  .tl-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .tl-item {
+    position: relative;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -38px;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+
+  .tl-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .tl-year {
+    font-family: var(--font-mono);
+    font-size: 11.2px;
+    color: var(--accent-primary);
+  }
+
+  .tl-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 3px 0;
+  }
+
+  .tl-item p {
+    font-size: 13.3px;
+    line-height: 1.52;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 980px) {
+    .hero-section { min-height: auto; display: block; padding: 98px 0 46px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .fw-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .fw-card, .fw-card.fw-wide { grid-column: auto; }
+    .about-shell { padding: 24px; }
+    .about-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .about-timeline { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 24px; }
+    .tl-item::before { display: none; }
+    .pillars { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .hero-kicker {
+      max-width: 100%;
+      font-size: 10.6px;
+      letter-spacing: 0.01em;
+      padding: 5px 10px;
+      white-space: normal;
+    }
+    .hero-title { font-size: clamp(34px, 9.4vw, 44px); }
+    .hero-bio { font-size: 14.8px; }
+    .fw-img { height: 220px; }
+  }
+</style>

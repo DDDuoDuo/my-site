@@ -1,0 +1,234 @@
+---
+import '../styles/liquid-glass.css';
+import { SITE, url } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: 'home' | 'project';
+}
+
+const {
+  title = `${SITE.name} — ${SITE.role}`,
+  description = 'Personal portfolio of Donald Liang: linguistics, rural fieldwork, digital humanities, and native software systems.',
+  current = 'home',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style set:html={`
+      @font-face {
+        font-family: 'HarmonyOS Sans';
+        src: url('${url('/fonts/HarmonyOS_Sans_Light.woff2')}') format('woff2');
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'HarmonyOS Sans';
+        src: url('${url('/fonts/HarmonyOS_Sans_Regular.woff2')}') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'HarmonyOS Sans';
+        src: url('${url('/fonts/HarmonyOS_Sans_Medium.woff2')}') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'HarmonyOS Sans';
+        src: url('${url('/fonts/HarmonyOS_Sans_Bold.woff2')}') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+    `} />
+    <script is:inline>
+      (() => {
+        try {
+          const q = new URLSearchParams(window.location.search).get('theme');
+          const saved = q || localStorage.getItem('dl-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch {}
+      })();
+    </script>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <!-- Ambient Refractive Luminous Backdrop (Liquid Glass refracts this depth) -->
+    <div class="ambient-scene" aria-hidden="true">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+      <div class="ambient-orb orb-4"></div>
+      <svg class="ambient-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="var(--contour-stroke)" stroke-width="1">
+          <path d="M-80 210 C 220 120, 480 340, 820 230 C 1090 140, 1290 260, 1540 180" />
+          <path d="M-80 270 C 240 175, 495 395, 835 285 C 1105 195, 1300 320, 1540 245" />
+          <path d="M-80 340 C 260 250, 520 465, 860 350 C 1125 265, 1315 395, 1540 315" />
+          <path d="M-80 610 C 260 520, 540 720, 910 620 C 1160 555, 1320 645, 1540 580" />
+          <path d="M-80 690 C 290 595, 570 790, 940 695 C 1185 630, 1345 715, 1540 655" />
+        </g>
+      </svg>
+      <div class="ambient-grain"></div>
+    </div>
+
+    <!-- Floating Liquid Glass Navigation Dock -->
+    <div class="dock-wrap">
+      <header class="lg-dock" role="banner">
+        <a href={url('/')} class="dock-brand" aria-label="Donald Liang Home">
+          <span class="dock-monogram">DL</span>
+          <span>Donald Liang</span>
+        </a>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <nav class="dock-nav" aria-label="Primary">
+          <a class="dock-link" href={current === 'home' ? '#work' : url('/#work')} data-section="work">Work</a>
+          <a class="dock-link" href={current === 'home' ? '#fieldwork' : url('/#fieldwork')} data-section="fieldwork">Fieldwork</a>
+          <a class="dock-link" href={current === 'home' ? '#about' : url('/#about')} data-section="about">About</a>
+          <a class="dock-link" href={current === 'home' ? '#contact' : url('/#contact')} data-section="contact">{SITE.email ? 'Contact' : 'Links'}</a>
+        </nav>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button
+          id="theme-toggle"
+          class="theme-btn"
+          type="button"
+          aria-label="Toggle dark and light Liquid Glass theme"
+          title="Switch Obsidian / Daylight Glass"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+      </header>
+    </div>
+
+    <div class="site-shell">
+      <main>
+        <slot />
+      </main>
+
+      <footer id="contact" class="site-footer">
+        <div class="container">
+          <div class="lg-surface footer-glass">
+            <div>
+              <div class="kicker">Open for Research &amp; Collaboration</div>
+              <div class="serif-display" style="font-size: clamp(28px, 3vw, 38px); margin-top: 6px;">
+                Donald Liang
+              </div>
+              <p style="color: var(--ink-2); font-size: 14px; margin-top: 6px;">
+                Linguistics, fieldwork, and open software across {SITE.location}.
+              </p>
+            </div>
+            <div class="footer-links">
+              {SITE.email && (
+                <a class="lg-pill primary" href={`mailto:${SITE.email}`}>
+                  Email ↗
+                </a>
+              )}
+              <a class:list={['lg-pill', { primary: !SITE.email }]} href={SITE.github} target="_blank" rel="noopener">
+                GitHub {SITE.githubHandle} ↗
+              </a>
+              <a class="lg-pill" href={SITE.links.yunnanSite} target="_blank" rel="noopener">
+                Sounds of Yunnan ↗
+              </a>
+              <a class="lg-pill" href={SITE.links.sinotibetanLive} target="_blank" rel="noopener">
+                Sino-Tibetan DB ↗
+              </a>
+              <a class="lg-pill" href={SITE.links.kspbSite} target="_blank" rel="noopener">
+                KSPB 91.9 FM ↗
+              </a>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 8px 0;font-size:12.5px;color:var(--ink-3);">
+            <span>{SITE.location} — open source on GitHub.</span>
+            <span>© 2026 Donald Liang. All projects open or live online.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (() => {
+        // 1. Theme switcher
+        const btn = document.getElementById('theme-toggle');
+        const root = document.documentElement;
+        btn?.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('dl-theme', next); } catch {}
+        });
+
+        // 2. Pointer-reactive specular sheen on Liquid Glass surfaces
+        document.querySelectorAll('.lg-surface').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            el.style.setProperty('--mx', `${x.toFixed(1)}%`);
+            el.style.setProperty('--my', `${y.toFixed(1)}%`);
+          }, { passive: true });
+        });
+
+        // 3. Progressive scroll reveal — only animates elements strictly below the fold, never hides hash targets
+        const reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window && !window.location.hash) {
+          const vh = window.innerHeight || 900;
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
+          reveals.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top > vh * 1.08) {
+              el.classList.add('is-waiting');
+              io.observe(el);
+            }
+          });
+        }
+
+        // 4. Active dock link highlight on scroll
+        const navLinks = Array.from(document.querySelectorAll('.dock-link[data-section]'));
+        const sections = navLinks
+          .map((a) => document.getElementById(a.dataset.section || ''))
+          .filter(Boolean);
+        if (sections.length && 'IntersectionObserver' in window) {
+          const navIO = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.toggle('active', l.dataset.section === entry.target.id));
+              }
+            });
+          }, { rootMargin: '-38% 0px -48% 0px' });
+          sections.forEach((s) => navIO.observe(s));
+        }
+      })();
+    </script>
+  </body>
+</html>

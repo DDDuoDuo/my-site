@@ -1,0 +1,972 @@
+---
+import type { Project } from '../data/projects';
+import { KSPB_ACHIEVEMENTS, KSPB_TIERS, STRATA_ANCHORS } from '../data/projects';
+import { url } from '../data/site';
+import waveforms from '../data/waveforms.json';
+
+interface Props {
+  project: Project;
+  reverse?: boolean;
+}
+
+const { project, reverse = false } = Astro.props;
+
+const yunnanTracks = [
+  {
+    id: 'awu',
+    title: 'Yi Awu',
+    sub: 'Clay vessel flute (“a-wu”)',
+    src: url('/media/audio/awu-field-excerpt.mp3'),
+    peaks: (waveforms as Record<string, { peaks: number[] }>).awu.peaks.filter((_, i) => i % 2 === 0),
+  },
+  {
+    id: 'lusheng',
+    title: 'Miao Lusheng',
+    sub: 'Bamboo mouth organ',
+    src: url('/media/audio/lusheng-field-excerpt.mp3'),
+    peaks: (waveforms as Record<string, { peaks: number[] }>).lusheng.peaks.filter((_, i) => i % 2 === 0),
+  },
+  {
+    id: 'drum',
+    title: 'Wa Wooden Drum',
+    sub: 'Hollowed log village drum',
+    src: url('/media/audio/wooden-drum-field-excerpt.mp3'),
+    peaks: (waveforms as Record<string, { peaks: number[] }>).drum.peaks.filter((_, i) => i % 2 === 0),
+  },
+];
+---
+
+<article
+  id={project.slug}
+  class:list={['lg-surface project-chapter reveal', { 'is-reversed': reverse }]}
+  style={`--proj-accent: ${project.accent}; --proj-accent-soft: ${project.accentSoft};`}
+  data-project={project.slug}
+>
+  <div class="proj-aura" aria-hidden="true"></div>
+
+  <div class="proj-grid">
+    <!-- Interactive Visual Stage -->
+    <div class="proj-stage">
+      <div class="lg-media-well stage-shell">
+        <div class="stage-frame">
+          {project.frames.map((frame, idx) => (
+            <div class:list={['stage-slide', { 'is-active': idx === 0 }]} data-frame={frame.id}>
+              {frame.kind === 'video' && frame.videoSrc ? (
+                <div class="stage-video-wrap">
+                  <video
+                    class="stage-video"
+                    src={url(frame.videoSrc)}
+                    poster={url(frame.image)}
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  ></video>
+                  <button type="button" class="stage-float-pill" data-video-toggle aria-label="Pause or play animation">
+                    Pause Motion
+                  </button>
+                </div>
+              ) : frame.kind === 'model3d' && frame.modelSrc ? (
+                <div class="stage-3d-wrap">
+                  <model-viewer
+                    src={url(frame.modelSrc)}
+                    poster={url(frame.image)}
+                    alt={`${project.title} interactive 3D model`}
+                    camera-controls
+                    auto-rotate
+                    rotation-per-second="24deg"
+                    shadow-intensity="0.9"
+                    exposure="1.05"
+                    interaction-prompt="none"
+                    loading="lazy"
+                    class="stage-model"
+                  ></model-viewer>
+                  <span class="stage-float-pill is-static">Drag to rotate 360° (35,310 tris)</span>
+                </div>
+              ) : (
+                <img src={url(frame.image)} alt={`${project.title} — ${frame.label}`} loading={project.index === '01' ? 'eager' : 'lazy'} />
+              )}
+            </div>
+          ))}
+        </div>
+        <div class="stage-footer">
+          {project.frames.map((frame, idx) => (
+            <div class:list={['stage-meta', { 'is-active': idx === 0 }]} data-frame-cap={frame.id}>
+              <span class="stage-tag">{frame.tag}</span>
+              <span class="stage-cap">{frame.caption}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Segmented Optical Switcher -->
+      <div class="stage-controls">
+        <div class="lg-segment" role="tablist" aria-label={`${project.title} visual views`}>
+          {project.frames.map((frame, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={['lg-seg-btn', { 'is-active': idx === 0 }]}
+              data-switch-frame={frame.id}
+            >
+              {frame.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Bespoke Interactive Deep-Detail Widget per Project -->
+      {project.slug === 'sounds-of-yunnan' && (
+        <div class="proj-widget audio-console" data-audio-console>
+          <div class="widget-head">
+            <span class="kicker" style="color: var(--proj-accent);">Live Field Recordings — Click to Listen</span>
+            <span class="widget-hint" data-audio-status>Original Yunnan MP3 excerpts</span>
+          </div>
+          <div class="track-list">
+            {yunnanTracks.map((track) => (
+              <button
+                type="button"
+                class="track-row"
+                data-track-src={track.src}
+                data-track-title={track.title}
+                aria-label={`Play ${track.title} field recording`}
+              >
+                <span class="play-orb" aria-hidden="true">
+                  <svg class="ic-play" width="11" height="12" viewBox="0 0 11 12" fill="currentColor">
+                    <path d="M1 1.2v9.6L10 6 1 1.2z" />
+                  </svg>
+                  <svg class="ic-pause" width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
+                    <rect x="1" y="1" width="2.8" height="10" rx="0.8" />
+                    <rect x="6.2" y="1" width="2.8" height="10" rx="0.8" />
+                  </svg>
+                </span>
+                <span class="track-meta">
+                  <strong>{track.title}</strong>
+                  <span>{track.sub}</span>
+                </span>
+                <span class="track-wave" aria-hidden="true">
+                  {track.peaks.map((p) => (
+                    <span class="wbar" style={`height:${Math.max(16, Math.round(p * 100))}%`}></span>
+                  ))}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {project.slug === 'sino-tibetan-database' && (
+        <div class="proj-widget strata-console" data-strata-console>
+          <div class="widget-head">
+            <span class="kicker" style="color: var(--proj-accent);">Lexical Stratigraphic Clock — Naxi Split (901–1400 AD)</span>
+            <span class="widget-hint">Click a dated anchor</span>
+          </div>
+          <div class="strata-nodes" role="tablist" aria-label="Archaeological dating anchors">
+            {STRATA_ANCHORS.map((a, i) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={i === 4 ? 'true' : 'false'}
+                class:list={['strata-node', { 'is-active': i === 4, 'is-split': i === 4 }]}
+                data-strata-idx={i}
+              >
+                <span class="sn-word">{a.word}</span>
+                <span class="sn-date">{a.date}</span>
+              </button>
+            ))}
+          </div>
+          <div class="strata-readout">
+            {STRATA_ANCHORS.map((a, i) => (
+              <div class:list={['strata-panel', { 'is-active': i === 4 }]} data-strata-panel={i}>
+                <span class="strata-badge">{a.era} — {a.status}</span>
+                <p>{a.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {project.slug === 'kspb-radio' && (
+        <div class="proj-widget badge-console" data-badge-console>
+          <div class="widget-head">
+            <span class="kicker" style="color: var(--proj-accent);">Original 8-Tier Progression &amp; Custom Achievements</span>
+            <span class="widget-hint" data-badge-readout>Click any badge to inspect</span>
+          </div>
+          <div class="badge-rack">
+            {KSPB_TIERS.map((t) => (
+              <button
+                type="button"
+                class="badge-slot"
+                data-badge-label={`${t.name} Tier — ${t.range}`}
+                title={`${t.name} (${t.range})`}
+              >
+                <img src={url(`/media/kspb/badges/${t.file}`)} alt={`${t.name} badge`} loading="lazy" />
+                <span>{t.name.split(' ')[0]}</span>
+              </button>
+            ))}
+          </div>
+          <div class="ach-pills">
+            {KSPB_ACHIEVEMENTS.map((a) => (
+              <button
+                type="button"
+                class="ach-pill"
+                data-badge-label={`${a.name}: ${a.desc}`}
+              >
+                <img src={url(`/media/kspb/badges/${a.file}`)} alt={a.name} loading="lazy" />
+                <span>{a.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {project.slug === 'endfieldhud' && (
+        <div class="proj-widget perf-console">
+          <div class="widget-head">
+            <span class="kicker" style="color: var(--proj-accent);">Measured Engineering Benchmarks</span>
+            <span class="widget-hint">macOS Metal, Win D3D11, Rust FFI</span>
+          </div>
+          <div class="perf-bars">
+            <div class="perf-row">
+              <div class="perf-meta">
+                <span>Windows JSON clip load → Binary pack</span>
+                <strong>133.15 ms → 3.28 ms (40.6×)</strong>
+              </div>
+              <div class="perf-track">
+                <span class="perf-before" style="width: 100%"></span>
+                <span class="perf-after" style="width: 3.5%"></span>
+              </div>
+            </div>
+            <div class="perf-verify-row">
+              <div class="verify-badge">
+                <strong>52,651</strong>
+                <span>Cross-OS parity checks (0 drift)</span>
+              </div>
+              <div class="verify-badge">
+                <strong>98,304 px</strong>
+                <span>Apple M2 HDR GPU readback</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <!-- Editorial Narrative & Metrics Column -->
+    <div class="proj-info">
+      <div>
+        <div class="proj-eyebrow">
+          <span class="eyebrow-left">
+            <span class="proj-num">{project.index}</span>
+            <span class="proj-cat">{project.category}</span>
+          </span>
+          <span class="proj-period">{project.period}</span>
+        </div>
+
+        <h3 class="proj-title serif-display">{project.title}</h3>
+        <p class="proj-sub">{project.subtitle}</p>
+
+        <p class="proj-summary">{project.summary}</p>
+        <p class="proj-why">{project.whyItMatters}</p>
+
+        <div class="proj-stack">
+          {project.stack.map((s) => (
+            <span class="lg-chip">{s}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="proj-bottom">
+        <div class="proj-metrics">
+          {project.metrics.map((m) => (
+            <div class="pm-cell">
+              <div class="pm-val">{m.value}</div>
+              <div class="pm-lbl">{m.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="proj-actions">
+          <a class="lg-pill primary" href={url(`/projects/${project.slug}/`)}>
+            Read Case Study →
+          </a>
+          {project.links.map((lk) => (
+            <a class="lg-pill" href={lk.href} target="_blank" rel="noopener">
+              {lk.label} ↗
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-chapter {
+    padding: 32px;
+    margin-bottom: 34px;
+  }
+
+  .proj-aura {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    top: -190px;
+    right: -140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--proj-accent-soft) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .project-chapter.is-reversed .proj-aura {
+    right: auto;
+    left: -140px;
+  }
+
+  .proj-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.92fr);
+    gap: 36px;
+    align-items: stretch;
+  }
+
+  .project-chapter.is-reversed .proj-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.24fr);
+  }
+
+  .project-chapter.is-reversed .proj-stage {
+    order: 2;
+  }
+
+  .project-chapter.is-reversed .proj-info {
+    order: 1;
+  }
+
+  /* Visual Stage */
+  .proj-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .stage-shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background: var(--media-well);
+  }
+
+  .stage-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.015);
+    pointer-events: none;
+    transition: opacity 0.42s var(--ease-glass), transform 0.55s var(--ease-glass);
+  }
+
+  .stage-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  .stage-video-wrap,
+  .stage-3d-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #0A0D12;
+  }
+
+  .stage-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .stage-model {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: radial-gradient(circle at 50% 42%, #241F1D 0%, #100E10 75%);
+    --poster-color: #121012;
+  }
+
+  .stage-float-pill {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10.6px;
+    font-weight: 600;
+    color: #F3F5FA;
+    background: rgba(10, 14, 22, 0.68);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .stage-float-pill:not(.is-static):hover {
+    background: rgba(20, 26, 38, 0.85);
+    transform: translateY(-1px);
+  }
+
+  .stage-float-pill.is-static {
+    pointer-events: none;
+  }
+
+  /* Tame bright white KSPB UI slightly on Dark Obsidian so it harmonizes smoothly */
+  :global(html[data-theme='dark']) [data-project='kspb-radio'] .stage-slide img {
+    filter: brightness(0.93) contrast(1.02);
+  }
+
+  .stage-footer {
+    padding: 11px 16px 12px;
+    border-top: 1px solid var(--rule);
+    background: rgba(11, 15, 23, 0.72);
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+  }
+
+  :global(html[data-theme='light']) .stage-footer {
+    background: rgba(255, 255, 255, 0.76);
+  }
+
+  .stage-meta {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stage-meta.is-active {
+    display: flex;
+  }
+
+  .stage-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    color: var(--proj-accent);
+    text-transform: uppercase;
+  }
+
+  :global(html[data-theme='light']) .stage-tag {
+    color: var(--accent-primary);
+  }
+
+  .stage-cap {
+    font-size: 12.2px;
+    line-height: 1.44;
+    color: #DCE3F0;
+  }
+
+  :global(html[data-theme='light']) .stage-cap {
+    color: var(--ink-2);
+  }
+
+  .stage-controls {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Bespoke Interactive Widgets */
+  .proj-widget {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.038);
+    border: 1px solid var(--glass-border-subtle);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  html[data-theme='light'] .proj-widget {
+    background: rgba(255, 255, 255, 0.56);
+    border-color: rgba(18, 23, 34, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  .widget-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .widget-hint {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+  }
+
+  /* EndfieldHUD perf widget */
+  .perf-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .perf-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 12.2px;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+  }
+
+  .perf-meta strong {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+
+  .perf-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  html[data-theme='light'] .perf-track {
+    background: rgba(18, 23, 34, 0.10);
+  }
+
+  .perf-before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: inherit;
+  }
+
+  .perf-after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--proj-accent);
+    border-radius: inherit;
+    box-shadow: 0 0 12px var(--proj-accent-soft);
+  }
+
+  .perf-verify-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .verify-badge {
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.038);
+    border: 1px solid var(--glass-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  :global(html[data-theme='light']) .verify-badge {
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .verify-badge strong {
+    font-family: var(--font-mono);
+    font-size: 12.2px;
+    color: var(--ink);
+  }
+
+  .verify-badge span {
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  /* Yunnan Audio Console */
+  .track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .track-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 30px minmax(192px, 232px) 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid transparent;
+    text-align: left;
+    transition: background 0.22s ease, border-color 0.22s ease;
+  }
+
+  html[data-theme='light'] .track-row {
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .track-row:hover,
+  .track-row.is-playing {
+    background: rgba(227, 131, 84, 0.12);
+    border-color: rgba(227, 131, 84, 0.35);
+  }
+
+  .play-orb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(227, 131, 84, 0.22);
+    color: var(--proj-accent);
+    border: 1px solid rgba(227, 131, 84, 0.42);
+  }
+
+  .track-row .ic-pause { display: none; }
+  .track-row.is-playing .ic-play { display: none; }
+  .track-row.is-playing .ic-pause { display: block; }
+
+  .track-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .track-meta strong {
+    font-size: 12.6px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .track-meta span {
+    font-size: 11px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-wave {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .wbar {
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(227, 131, 84, 0.34);
+    transition: background 0.15s ease;
+  }
+
+  .wbar.is-lit {
+    background: #E38354;
+  }
+
+  /* Sino-Tibetan Stratigraphic Clock */
+  .strata-nodes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .strata-node {
+    padding: 7px 6px;
+    border-radius: 11px;
+    border: 1px solid var(--glass-border-subtle);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    transition: all 0.22s var(--ease-glass);
+  }
+
+  html[data-theme='light'] .strata-node {
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  .strata-node:hover,
+  .strata-node.is-active {
+    background: rgba(141, 166, 255, 0.16);
+    border-color: rgba(141, 166, 255, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .sn-word {
+    font-size: 11.6px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .sn-date {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-3);
+  }
+
+  .strata-panel {
+    display: none;
+    font-size: 12.6px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .strata-panel.is-active {
+    display: block;
+  }
+
+  .strata-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--proj-accent);
+    margin-bottom: 3px;
+  }
+
+  /* KSPB Badge Console */
+  .badge-rack {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .badge-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    transition: transform 0.22s var(--ease-glass), background 0.22s ease;
+  }
+
+  .badge-slot:hover,
+  .badge-slot.is-selected {
+    transform: translateY(-3px) scale(1.06);
+    background: rgba(232, 116, 109, 0.14);
+  }
+
+  .badge-slot img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  .badge-slot span {
+    font-size: 9.8px;
+    color: var(--ink-3);
+  }
+
+  .ach-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ach-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 6px;
+    border-radius: 999px;
+    font-size: 11.4px;
+    color: var(--ink-2);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--glass-border-subtle);
+    transition: all 0.2s ease;
+  }
+
+  html[data-theme='light'] .ach-pill {
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .ach-pill:hover,
+  .ach-pill.is-selected {
+    color: var(--ink);
+    border-color: rgba(232, 116, 109, 0.5);
+    background: rgba(232, 116, 109, 0.14);
+  }
+
+  .ach-pill img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
+
+  /* Narrative Column */
+  .proj-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  .proj-eyebrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11.2px;
+    margin-bottom: 12px;
+    flex-wrap: nowrap;
+  }
+
+  .eyebrow-left {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .proj-num {
+    color: var(--proj-accent);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  :global(html[data-theme='light']) .proj-num {
+    color: var(--accent-primary);
+  }
+
+  .proj-cat {
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .proj-period {
+    color: var(--ink-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .proj-title {
+    font-size: clamp(26px, 2.7vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .proj-sub {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .proj-summary {
+    margin-top: 16px;
+    font-size: 14.8px;
+    line-height: 1.66;
+    color: var(--ink-2);
+  }
+
+  .proj-why {
+    margin-top: 12px;
+    padding-left: 14px;
+    border-left: 2px solid var(--proj-accent);
+    font-size: 13.8px;
+    line-height: 1.58;
+    color: var(--ink-3);
+  }
+
+  .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+  }
+
+  .proj-bottom {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .proj-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 18px;
+  }
+
+  .pm-val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .pm-lbl {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .proj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .proj-actions :global(.lg-pill) {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 1020px) {
+    .project-chapter { padding: 20px; }
+    .proj-grid,
+    .project-chapter.is-reversed .proj-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .project-chapter.is-reversed .proj-stage,
+    .project-chapter.is-reversed .proj-info {
+      order: initial;
+    }
+    .badge-rack { grid-template-columns: repeat(5, 1fr); }
+    .strata-nodes { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .track-row { grid-template-columns: 28px minmax(0, 1fr); }
+    .track-wave { display: none; }
+    .perf-verify-row { grid-template-columns: minmax(0, 1fr); }
+    .proj-eyebrow { flex-wrap: wrap; }
+    .stage-footer { padding: 9px 12px; }
+    .stage-cap { font-size: 11.6px; }
+  }
+</style>
